@@ -84,6 +84,8 @@ ContentView()
 
 Simulation is compiled out of release builds. The iOS simulator without a signed-in account gives you `.unavailable`, not an age. For the real thing, use a [Sandbox Apple Account](https://developer.apple.com/documentation/storekit/testing-age-assurance-in-sandbox) on a device.
 
+If you get `.unavailable(.timedOut)` every time, check step 2 of the setup. In our simulator tests, Apple's lookup never answered when the capability was missing.
+
 ## What it handles for you
 
 - One request per launch, shared by every window
