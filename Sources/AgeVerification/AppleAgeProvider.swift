@@ -37,10 +37,12 @@ struct AppleAgeProvider: AgeProvider {
                 return .sharing(lowerBound: nil, upperBound: nil, source: .unknown)
             }
         } catch {
+            #if compiler(>=6.4)
             if #available(iOS 27.0, macCatalyst 27.0, macOS 27.0, *),
                let error = error as? AgeRangeService.Error, error == .declinedOnboarding {
                 return .declined
             }
+            #endif
             throw Self.issue(for: error)
         }
     }
@@ -60,10 +62,12 @@ struct AppleAgeProvider: AgeProvider {
         guard let error = error as? AgeRangeService.Error else { return .unexpected }
         if error == .notAvailable { return .notAvailable }
         if error == .invalidRequest { return .invalidRequest }
+        #if compiler(>=6.4)
         if #available(iOS 27.0, macCatalyst 27.0, macOS 27.0, *) {
             if error == .invalidAccount { return .invalidAccount }
             if error == .network { return .network }
         }
+        #endif
         return .unexpected
     }
 }
